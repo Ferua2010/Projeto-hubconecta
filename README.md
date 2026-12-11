@@ -27,3 +27,8 @@ Login: e-mail e senha definidos em `ADMIN_EMAIL` / `ADMIN_PASSWORD` no `.env`.
 - `/membros` — CRUD com busca e paginação
 - `/catalogo` — CRUD com filtros por tipo/categoria e ordenação por preço
  #
+
+## Deploy no Render
+1. No [Render](https://dashboard.render.com): **New → Blueprint** e selecione este repositório (usa o `render.yaml`).
+2. Informe a senha do administrador em `ADMIN_PASSWORD` quando solicitado.
+3. O Render cria o PostgreSQL e o serviço web (Docker). Na primeira subida as migrações e o seeder rodam automaticamente.

@@ -11,6 +11,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Confia no proxy do Render (HTTPS correto em URLs e redirecionamentos).
+        $middleware->trustProxies(at: '*');
         // Visitantes sem login são enviados para a tela de login.
         $middleware->redirectGuestsTo(fn () => route('login'));
         // Usuários já logados que acessam /login vão para a agenda.
