@@ -17,10 +17,10 @@ if [ -z "$DB_URL" ] && [ -z "$DB_HOST" ]; then
   echo "AVISO: nenhum banco configurado (DB_URL). Usando SQLite temporário — os dados somem a cada deploy!"
 fi
 
-# Senha padrão do admin quando nada for configurado no Render
-: "${ADMIN_EMAIL:=admin@hubconecta.test}"
-: "${ADMIN_PASSWORD:=hubconecta123}"
-export ADMIN_EMAIL ADMIN_PASSWORD
+# A senha do admin vem SOMENTE da variável ADMIN_PASSWORD (painel do Render).
+if [ -z "$ADMIN_PASSWORD" ]; then
+  echo "AVISO: ADMIN_PASSWORD não definido; o seeder vai gerar uma senha aleatória (veja abaixo no log)."
+fi
 
 php artisan package:discover --ansi
 php artisan config:cache
