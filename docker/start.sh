@@ -13,6 +13,10 @@ else
   esac
 fi
 
+if [ -z "$DB_URL" ] && [ -z "$DB_HOST" ]; then
+  echo "AVISO: nenhum banco configurado (DB_URL). Usando SQLite temporário — os dados somem a cada deploy!"
+fi
+
 php artisan package:discover --ansi
 php artisan config:cache
 php artisan route:cache
@@ -27,5 +31,5 @@ if [ "$(php artisan tinker --execute='echo \App\Models\User::count();' 2>/dev/nu
   php artisan db:seed --force
 fi
 
-chown -R www-data:www-data storage bootstrap/cache
+chown -R www-data:www-data storage bootstrap/cache database
 exec apache2-foreground

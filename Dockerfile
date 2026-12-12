@@ -11,7 +11,9 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 # Apache servindo a pasta public/ na porta definida pelo Render ($PORT)
 ENV APACHE_DOCUMENT_ROOT=/var/www/html/public \
-    PORT=10000
+    PORT=10000 \
+    APP_ENV=production \
+    LOG_CHANNEL=stderr
 RUN sed -ri 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/*.conf \
     && sed -ri 's!/var/www/!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/apache2.conf /etc/apache2/conf-available/*.conf \
     && sed -ri 's!Listen 80!Listen ${PORT}!' /etc/apache2/ports.conf \
