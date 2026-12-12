@@ -32,3 +32,13 @@ Login: e-mail e senha definidos em `ADMIN_EMAIL` / `ADMIN_PASSWORD` no `.env`.
 1. No [Render](https://dashboard.render.com): **New → Blueprint** e selecione este repositório (usa o `render.yaml`).
 2. Informe a senha do administrador em `ADMIN_PASSWORD` quando solicitado.
 3. O Render cria o PostgreSQL e o serviço web (Docker). Na primeira subida as migrações e o seeder rodam automaticamente.
+
+## Uso de Inteligência Artificial
+O assistente de IA **Claude (Anthropic)** foi utilizado **somente para configurar o deploy** do projeto no Render.
+Todo o sistema (regras de negócio, controllers, models, views, migrations e seeders) foi desenvolvido pelo autor.
+
+Arquivos criados ou alterados pela IA, todos voltados ao deploy:
+- `Dockerfile`, `.dockerignore`, `docker/start.sh` e `render.yaml` — configuração da hospedagem no Render;
+- `bootstrap/app.php` — uma linha para confiar no proxy do Render (URLs em HTTPS);
+- `composer.json` — `fakerphp/faker` movido para dependências de produção, pois o seeder precisa dele no servidor;
+- a seção "Deploy no Render" acima e esta seção do README.
