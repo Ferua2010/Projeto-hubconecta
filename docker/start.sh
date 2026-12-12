@@ -17,6 +17,11 @@ if [ -z "$DB_URL" ] && [ -z "$DB_HOST" ]; then
   echo "AVISO: nenhum banco configurado (DB_URL). Usando SQLite temporário — os dados somem a cada deploy!"
 fi
 
+# Senha padrão do admin quando nada for configurado no Render
+: "${ADMIN_EMAIL:=admin@hubconecta.test}"
+: "${ADMIN_PASSWORD:=hubconecta123}"
+export ADMIN_EMAIL ADMIN_PASSWORD
+
 php artisan package:discover --ansi
 php artisan config:cache
 php artisan route:cache
